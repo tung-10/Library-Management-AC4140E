@@ -1,0 +1,100 @@
+<%- include('layout/header') %>
+
+<section class="admin-section">
+  <div class="admin-header">
+    <h1><%= isAdmin ? 'Quản lý Yêu cầu Mượn sách' : 'Sách mượn của bạn' %></h1>
+    <a href="/" class="btn btn-secondary">← Tra cứu thêm sách</a>
+  </div>
+
+  <%- include('layout/message') %>
+
+  <div class="admin-card">
+    <h2>Danh sách phiếu mượn (<%= borrows.length %>)</h2>
+    <div class="table-responsive">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Tên sách</th>
+            <% if (isAdmin) { %>
+              <th>Người mượn</th>
+              <th>Email</th>
+            <% } %>
+            <th>Ngày mượn</th>
+            <th>Thời hạn</th>
+            <th>Hạn trả</th>
+            <th>Trạng thái</th>
+            <th>Thao tác</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (borrows.length === 0) { %>
+            <tr>
+              <td colspan="<%= isAdmin ? 8 : 6 %>">Chưa có yêu cầu mượn sách nào.</td>
+            </tr>
+          <% } else { %>
+            <% borrows.forEach(function(br) { %>
+              <tr>
+                <td>
+                  <a href="/books/<%= br.book_code %>"><strong><%= br.book_title %></strong></a>
+                  <% if (br.note) { %>
+                    <div class="small-note">Ghi chú: <%= br.note %></div>
+                  <% } %>
+                </td>
+                <% if (isAdmin) { %>
+                  <td><%= br.borrower_name %> (<%= br.username %>)</td>
+                  <td><%= br.borrower_email %></td>
+                <% } %>
+                <td class="no-wrap"><%= br.borrow_date %></td>
+                <td class="no-wrap"><%= br.borrow_days %> ngày</td>
+                <td class="no-wrap"><%= br.due_date || '-' %></td>
+                <td>
+                  <% if (br.status === 'pending') { %>
+                    <span class="status-badge status-pending">Chờ duyệt</span>
+                  <% } else if (br.status === 'accepted') { %>
+                    <span class="status-badge status-accepted">
+                      Đã duyệt:
+                      <% if (br.remainingDays > 0) { %>
+                        Còn <%= br.remainingDays %> ngày
+                      <% } else if (br.remainingDays === 0) { %>
+                        Hết hạn hôm nay
+                      <% } else { %>
+                        Quá hạn <%= Math.abs(br.remainingDays) %> ngày
+                      <% } %>
+                    </span>
+                  <% } else { %>
+                    <span class="status-badge status-rejected">Từ chối</span>
+                  <% } %>
+                </td>
+                <td class="action-cell">
+                  <% if (isAdmin) { %>
+                    <% if (br.status === 'pending') { %>
+                      <form action="/admin/borrows/<%= br.id %>/accept" method="POST">
+                        <button type="submit" class="btn-sm btn-accept">Duyệt</button>
+                      </form>
+                      <form action="/admin/borrows/<%= br.id %>/reject" method="POST">
+                        <button type="submit" class="btn-sm btn-reject">Từ chối</button>
+                      </form>
+                    <% } %>
+                    <form action="/admin/borrows/<%= br.id %>/delete" method="POST" onsubmit="return confirm('Xác nhận xóa phiếu mượn này (khi người dùng đã trả sách)?');">
+                      <button type="submit" class="btn-sm btn-danger">Xóa</button>
+                    </form>
+                  <% } else { %>
+                    <% if (br.status === 'rejected') { %>
+                      <form action="/borrows/<%= br.id %>/delete" method="POST" onsubmit="return confirm('Xóa yêu cầu bị từ chối này?');">
+                        <button type="submit" class="btn-sm btn-danger">Xóa</button>
+                      </form>
+                    <% } else { %>
+                      -
+                    <% } %>
+                  <% } %>
+                </td>
+              </tr>
+            <% }) %>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<%- include('layout/footer') %>

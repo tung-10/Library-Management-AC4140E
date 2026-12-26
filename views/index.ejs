@@ -1,0 +1,84 @@
+<%- include('layout/header') %>
+
+<section class="hero-banner">
+  <h1>Khám phá Kho tàng Tri thức</h1>
+  <p>Tra cứu đầu sách, kiểm tra tình trạng sẵn có và đặt mượn trực tuyến nhanh chóng.</p>
+</section>
+
+<section class="filter-bar">
+  <div class="filter-group">
+    <label for="search-input">Tìm kiếm:</label>
+    <input type="text" id="search-input" placeholder="Nhập tên sách hoặc tác giả...">
+  </div>
+
+  <div class="filter-group">
+    <label for="category-filter">Thể loại:</label>
+    <select id="category-filter">
+      <option value="all">Tất cả thể loại</option>
+      <% categories.forEach((cat) => { %>
+        <option value="<%= cat %>"><%= cat %></option>
+      <% }) %>
+    </select>
+  </div>
+
+  <div class="filter-group">
+    <label for="status-filter">Trạng thái:</label>
+    <select id="status-filter">
+      <option value="all">Tất cả</option>
+      <option value="available">Còn sách</option>
+      <option value="borrowed">Tạm hết sách</option>
+    </select>
+  </div>
+</section>
+
+<!-- Lưới danh sách sách -->
+<section class="book-grid" id="book-grid">
+  <% if (books.length > 0) { %>
+    <% books.forEach(book => { %>
+      <article class="book-card"
+               data-title="<%= book.title.toLowerCase() %>"
+               data-author="<%= book.author.toLowerCase() %>"
+               data-category="<%= book.category %>"
+               data-status="<%= book.quantity > 0 ? 'available' : 'borrowed' %>">
+
+        <img src="<%= book.cover_image %>"
+             alt="<%= book.title %>"
+             onerror="this.onerror=null; this.src='/images/books/default.jpg'">
+
+        <div class="book-info">
+          <span class="badge-category"><%= book.category %></span>
+          <h3><%= book.title %></h3>
+          <p class="author">Mã: <%= book.code %> | Tác giả: <%= book.author %></p>
+          <p class="status <%= book.quantity > 0 ? 'text-success' : 'text-danger' %>">
+            <%= book.quantity > 0 ? `Còn lại: ${book.quantity} cuốn` : 'Tạm hết sách' %>
+          </p>
+          <a href="/books/<%= book.code %>" class="btn btn-primary btn-block">Xem chi tiết</a>
+        </div>
+      </article>
+    <% }) %>
+  <% } else { %>
+    <p class="empty-msg">Hiện chưa có đầu sách nào trong thư viện.</p>
+  <% } %>
+</section>
+
+<!-- Pop up quảng cáo, không gửi xuống nếu đã có cookie popup_closed -->
+<% if (!popupClosed && featuredBook) { %>
+  <div id="ad-popup-overlay" class="ad-popup-overlay" style="display: none;">
+    <div class="ad-popup-box">
+      <button type="button" id="ad-popup-close" class="ad-popup-close" aria-label="Đóng quảng cáo">×</button>
+      <p class="ad-popup-badge">Sách nổi bật tháng này</p>
+
+      <img
+        src="<%= featuredBook.cover_image %>"
+        alt="<%= featuredBook.title %>"
+        class="ad-popup-img"
+        onerror="this.onerror=null; this.src='/images/books/default.jpg'"
+      >
+      <h3 class="ad-popup-title"><%= featuredBook.title %></h3>
+      <p class="ad-popup-author">Tác giả: <%= featuredBook.author %></p>
+      <a href="/books/<%= featuredBook.code %>" class="btn btn-primary">Xem chi tiết</a>
+    </div>
+  </div>
+<% } %>
+
+<%- include('layout/footer') %>

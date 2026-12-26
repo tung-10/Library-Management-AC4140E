@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo">Thư Viện Số</a>
+
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Mở menu">☰</button>
+
+      <nav class="main-nav" id="main-nav">
+        <ul>
+          <li><a href="/">Trang chủ</a></li>
+          <li><a href="/about">Giới thiệu &amp; Liên hệ</a></li>
+          <li><a href="/borrows">Mượn sách</a></li>
+          <% if (user) { %>
+            <% if (user.role === 'admin') { %>
+              <li><a href="/admin">Quản trị</a></li>
+            <% } else { %>
+              <li><span class="nav-user">Xin chào, <%= user.username %></span></li>
+            <% } %>
+            <li><a href="/logout">Đăng xuất</a></li>
+          <% } else { %>
+            <li><a href="/login">Đăng nhập</a></li>
+            <li><a href="/register">Đăng ký</a></li>
+          <% } %>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">

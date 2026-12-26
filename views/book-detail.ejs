@@ -1,0 +1,133 @@
+<%- include('layout/header') %>
+
+<section class="card-section">
+  <a href="/" class="back-link">← Quay lại Trang chủ</a>
+
+  <div class="book-detail">
+    <img
+      src="<%= book.cover_image %>"
+      alt="<%= book.title %>"
+      onerror="this.onerror=null; this.src='/images/books/default.jpg'"
+    >
+    <div>
+      <h1><%= book.title %></h1>
+      <p><strong>Mã sách:</strong> <%= book.code %></p>
+      <p><strong>Tác giả:</strong> <%= book.author %></p>
+      <p><strong>Thể loại:</strong> <%= book.category %></p>
+      <p><strong>Nhà xuất bản:</strong> <%= book.publisher || 'Đang cập nhật' %> (<%= book.year %>)</p>
+      <p><strong>Số lượng còn lại:</strong> <%= book.quantity %></p>
+      <p><strong>Mô tả:</strong> <%= book.description %></p>
+    </div>
+  </div>
+</section>
+
+<%- include('layout/message') %>
+
+<!-- Form đăng ký mượn sách -->
+<section class="card-section">
+  <h2>Đăng ký Mượn sách</h2>
+
+  <% if (!user) { %>
+    <p class="section-note">Vui lòng đăng nhập để gửi yêu cầu mượn quyển sách này và theo dõi trạng thái trong tab Mượn sách.</p>
+    <a href="/login" class="btn btn-primary">Đăng nhập để mượn sách</a>
+  <% } else if (book.quantity <= 0) { %>
+    <p class="text-danger">Hiện sách đã hết trong kho, vui lòng quay lại sau.</p>
+  <% } else { %>
+    <form action="/borrows" method="POST" class="admin-form-grid">
+      <input type="hidden" name="book_id" value="<%= book.id %>">
+      <input type="hidden" name="book_code" value="<%= book.code %>">
+
+      <div>
+        <label for="borrower_name">Họ tên người mượn *</label>
+        <input type="text" id="borrower_name" name="borrower_name" value="<%= user.full_name || user.username %>" required>
+      </div>
+
+      <div>
+        <label for="borrower_email">Email liên hệ *</label>
+        <input type="email" id="borrower_email" name="borrower_email" placeholder="email@example.com" required>
+      </div>
+
+      <div>
+        <label for="borrow_date">Ngày bắt đầu mượn *</label>
+        <input type="date" id="borrow_date" name="borrow_date" value="<%= today %>" min="<%= today %>" required>
+      </div>
+
+      <div>
+        <label for="borrow_days">Số ngày mượn (1–30 ngày) *</label>
+        <input type="number" id="borrow_days" name="borrow_days" value="14" min="1" max="30" required>
+      </div>
+
+      <div class="full-span">
+        <label for="borrow_note">Ghi chú (không bắt buộc)</label>
+        <input type="text" id="borrow_note" name="note" placeholder="VD: Mượn phục vụ đồ án môn học...">
+      </div>
+
+      <div class="full-span">
+        <button type="submit" class="btn btn-primary">Gửi yêu cầu mượn sách</button>
+      </div>
+    </form>
+  <% } %>
+</section>
+
+<!-- Form bình luận và đánh giá -->
+<section class="card-section">
+  <h2>Bình luận &amp; Đánh giá</h2>
+
+  <form action="/books/<%= book.code %>/comments" method="POST">
+    <div class="form-group">
+      <label for="name">Tên của bạn</label>
+      <input type="text" id="name" name="name" value="<%= user ? (user.full_name || user.username) : '' %>" required>
+    </div>
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required>
+    </div>
+    <div class="form-group">
+      <strong>Điểm đánh giá</strong>
+      <div class="star-rating">
+        <input type="radio" id="star5" name="rating" value="5" checked>
+        <label for="star5" title="5 sao - Rất hay">&#9733;</label>
+
+        <input type="radio" id="star4" name="rating" value="4">
+        <label for="star4" title="4 sao - Hay">&#9733;</label>
+
+        <input type="radio" id="star3" name="rating" value="3">
+        <label for="star3" title="3 sao - Bình thường">&#9733;</label>
+
+        <input type="radio" id="star2" name="rating" value="2">
+        <label for="star2" title="2 sao - Tạm được">&#9733;</label>
+
+        <input type="radio" id="star1" name="rating" value="1">
+        <label for="star1" title="1 sao - Chưa hay">&#9733;</label>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="content">Nội dung bình luận</label>
+      <textarea id="content" name="content" rows="4" required></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Gửi bình luận</button>
+  </form>
+</section>
+
+<!-- Danh sách bình luận công khai -->
+<section class="card-section">
+  <h3>Các đánh giá công khai (<%= comments.length %>)</h3>
+
+  <% if (comments.length === 0) { %>
+    <p class="section-note">Chưa có bình luận nào cho cuốn sách này. Hãy là người đầu tiên đánh giá!</p>
+  <% } else { %>
+    <% comments.forEach(function(c) { %>
+      <div class="comment-item">
+        <div class="comment-header">
+          <strong><%= c.name %> <span class="comment-email">(<%= c.email %>)</span></strong>
+          <span class="comment-rating"><%= '★'.repeat(c.rating) %> (<%= c.rating %>/5)</span>
+        </div>
+        <p><%= c.content %></p>
+        <small><%= c.created_at %></small>
+      </div>
+    <% }) %>
+  <% } %>
+</section>
+
+<%- include('layout/footer') %>

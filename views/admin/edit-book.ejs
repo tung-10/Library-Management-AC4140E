@@ -1,0 +1,70 @@
+<%- include('../layout/header') %>
+
+<section class="card-section">
+  <h2>Chỉnh sửa Thông tin Sách (#<%= book.code %>)</h2>
+
+  <form action="/admin/books/edit/<%= book.id %>" method="POST" enctype="multipart/form-data" class="admin-form-grid">
+    <div>
+      <label for="code">Mã sách *</label>
+      <input type="text" id="code" name="code" value="<%= book.code %>" required>
+    </div>
+
+    <div>
+      <label for="title">Tên sách *</label>
+      <input type="text" id="title" name="title" value="<%= book.title %>" required>
+    </div>
+
+    <div>
+      <label for="author">Tác giả *</label>
+      <input type="text" id="author" name="author" value="<%= book.author %>" required>
+    </div>
+
+    <div>
+      <label for="category">Thể loại *</label>
+      <input type="text" id="category" name="category" value="<%= book.category %>" required>
+    </div>
+
+    <div>
+      <label for="publisher">Nhà xuất bản</label>
+      <input type="text" id="publisher" name="publisher" value="<%= book.publisher %>">
+    </div>
+
+    <div>
+      <label for="year">Năm xuất bản</label>
+      <input type="number" id="year" name="year" value="<%= book.year %>" min="1900" max="2100">
+    </div>
+
+    <div>
+      <label for="quantity">Số lượng còn lại *</label>
+      <input type="number" id="quantity" name="quantity" value="<%= book.quantity %>" min="0" required>
+    </div>
+
+    <div>
+      <label for="is_featured">Sách nổi bật (Popup trang chủ)</label>
+      <select id="is_featured" name="is_featured">
+        <option value="0" <%= !book.is_featured ? 'selected' : '' %>>Không</option>
+        <option value="1" <%= book.is_featured === 1 ? 'selected' : '' %>>Có (Nổi bật)</option>
+      </select>
+    </div>
+
+    <div class="full-span">
+      <label for="cover_image">Thay đổi ảnh bìa (để trống nếu giữ nguyên)</label>
+      <input type="file" id="cover_image" name="cover_image" accept=".jpg,.jpeg,.png,.webp">
+      <div class="preview-wrapper">
+        <img src="<%= book.cover_image %>" alt="Ảnh bìa hiện tại" onerror="this.onerror=null; this.src='/images/books/default.jpg'">
+      </div>
+    </div>
+
+    <div class="full-span">
+      <label for="description">Mô tả</label>
+      <textarea id="description" name="description" rows="4"><%= book.description %></textarea>
+    </div>
+
+    <div class="full-span">
+      <button type="submit" class="btn btn-primary">Cập nhật sách</button>
+      <a href="/admin" class="btn btn-secondary">Hủy bỏ</a>
+    </div>
+  </form>
+</section>
+
+<%- include('../layout/footer') %>

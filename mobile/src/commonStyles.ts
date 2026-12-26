@@ -1,0 +1,35 @@
+import { StyleSheet } from 'react-native';
+
+export const commonStyles = StyleSheet.create({
+  container: { padding: 16, gap: 14 },
+  box: {
+    padding: 16,
+    borderWidth: 1,
+    borderColor: '#D5C8C3',
+    borderRadius: 10,
+    backgroundColor: '#FCF9F7',
+    gap: 8,
+  },
+  title: { fontSize: 17, fontWeight: 'bold', color: '#342723' },
+  itemTitle: { fontSize: 15, fontWeight: 'bold', color: '#2B211E' },
+  text: { fontSize: 14, color: '#2B211E' },
+  note: { fontSize: 13, color: '#6E625F' },
+  message: { fontSize: 13, color: '#B86B4B', fontWeight: '600' },
+  label: { fontSize: 14, fontWeight: '600', color: '#2B211E' },
+  input: {
+    backgroundColor: '#fff',
+    borderWidth: 1,
+    borderColor: '#D5C8C3',
+    borderRadius: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 9,
+  },
+  textArea: { height: 90, textAlignVertical: 'top' },
+  btn: { backgroundColor: '#B86B4B', paddingVertical: 11, borderRadius: 8, alignItems: 'center' },
+  btnText: { color: '#fff', fontWeight: 'bold' },
+  row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  smallBtn: { backgroundColor: '#342723', paddingHorizontal: 12, paddingVertical: 7, borderRadius: 6 },
+  acceptBtn: { backgroundColor: '#3B7A57' },
+  dangerBtn: { backgroundColor: '#B84A4A' },
+  smallBtnText: { color: '#fff', fontWeight: '600', fontSize: 13 },
+});

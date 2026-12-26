@@ -1,0 +1,62 @@
+<%- include('layout/header') %>
+
+<section class="card-section">
+  <h1>Giới thiệu Hệ thống Quản lý Thư viện</h1>
+  <p>Hệ thống được xây dựng nhằm số hóa quy trình tra cứu đầu sách cho độc giả, đặt mượn sách trực tuyến và hỗ trợ thủ thư quản lý kho sách hiệu quả.</p>
+
+  <div class="about-grid">
+    <div>
+      <h3>Nội quy mượn trả</h3>
+      <ul class="about-list">
+        <li>Độc giả tra cứu tình trạng sách trực tuyến và gửi yêu cầu mượn trên trang chi tiết sách.</li>
+        <li>Thời hạn mượn mặc định là 14 ngày, có thể chọn từ 1 đến 30 ngày.</li>
+        <li>Bảo quản sách nguyên vẹn, không viết vẽ lên trang sách và trả đúng hạn.</li>
+      </ul>
+    </div>
+
+    <div>
+      <h3>Thông tin liên hệ</h3>
+      <ul class="about-list">
+        <li><strong>Địa chỉ:</strong> Số 1 Đại Cồ Việt, Hai Bà Trưng, Hà Nội</li>
+        <li><strong>Email:</strong> thuvien@hust.edu.vn</li>
+        <li><strong>Điện thoại:</strong> (024) 3869 2243</li>
+        <li><strong>Giờ mở cửa:</strong> Thứ 2 – Thứ 7 (08:00 – 20:00)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="card-section">
+  <h2>Gửi ý kiến &amp; Liên hệ</h2>
+  <p class="section-note">Bạn có thắc mắc, góp ý hoặc đề xuất bổ sung đầu sách? Hãy gửi cho chúng tôi.</p>
+
+  <%- include('layout/message') %>
+
+  <form action="/about" method="POST" class="admin-form-grid">
+    <div>
+      <label for="contact-name">Họ và tên *</label>
+      <input type="text" id="contact-name" name="name" placeholder="Nhập họ tên của bạn" required>
+    </div>
+
+    <div>
+      <label for="contact-email">Email *</label>
+      <input type="email" id="contact-email" name="email" placeholder="email@example.com" required>
+    </div>
+
+    <div class="full-span">
+      <label for="contact-subject">Tiêu đề</label>
+      <input type="text" id="contact-subject" name="subject" placeholder="Chủ đề liên hệ (không bắt buộc)">
+    </div>
+
+    <div class="full-span">
+      <label for="contact-message">Nội dung ý kiến *</label>
+      <textarea id="contact-message" name="message" rows="4" placeholder="Nhập nội dung cần hỗ trợ hoặc góp ý..." required></textarea>
+    </div>
+
+    <div class="full-span">
+      <button type="submit" class="btn btn-primary">Gửi ý kiến liên hệ</button>
+    </div>
+  </form>
+</section>
+
+<%- include('layout/footer') %>

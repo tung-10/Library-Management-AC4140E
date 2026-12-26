@@ -1,0 +1,179 @@
+<%- include('../layout/header') %>
+
+<section class="admin-section">
+  <div class="admin-header">
+    <h1>Trang Quản trị</h1>
+    <div class="admin-stat-box">
+      <span>Tổng lượt xem toàn website:</span>
+      <strong><%= totalViews %></strong>
+    </div>
+  </div>
+
+  <%- include('../layout/message') %>
+
+  <!-- Thêm sách mới -->
+  <div class="admin-card">
+    <h2>Thêm sách mới</h2>
+    <form action="/admin/books" method="POST" enctype="multipart/form-data" class="admin-form-grid">
+      <div>
+        <label for="code">Mã sách *</label>
+        <input type="text" id="code" name="code" placeholder="VD: BOOK004" required>
+      </div>
+      <div>
+        <label for="title">Tên sách *</label>
+        <input type="text" id="title" name="title" placeholder="Nhập tên sách" required>
+      </div>
+      <div>
+        <label for="author">Tác giả *</label>
+        <input type="text" id="author" name="author" placeholder="Nhập tên tác giả" required>
+      </div>
+      <div>
+        <label for="category">Thể loại *</label>
+        <input type="text" id="category" name="category" placeholder="VD: Công nghệ thông tin" required>
+      </div>
+      <div>
+        <label for="publisher">Nhà xuất bản</label>
+        <input type="text" id="publisher" name="publisher" placeholder="VD: NXB Giáo dục">
+      </div>
+      <div>
+        <label for="year">Năm xuất bản</label>
+        <input type="number" id="year" name="year" value="2026" min="1900" max="2100">
+      </div>
+      <div>
+        <label for="quantity">Số lượng</label>
+        <input type="number" id="quantity" name="quantity" value="1" min="0">
+      </div>
+      <div>
+        <label for="cover_image">Ảnh bìa (JPG, PNG, WEBP)</label>
+        <input type="file" id="cover_image" name="cover_image" accept=".jpg,.jpeg,.png,.webp">
+      </div>
+      <div class="full-span">
+        <label for="description">Mô tả</label>
+        <textarea id="description" name="description" rows="3" placeholder="Tóm tắt nội dung sách..."></textarea>
+      </div>
+      <div class="full-span">
+        <button type="submit" class="btn btn-primary">Thêm sách</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Danh sách sách -->
+  <div class="admin-card">
+    <h2>Danh sách sách (<%= books.length %>)</h2>
+    <div class="table-responsive">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Mã</th>
+            <th>Tên sách</th>
+            <th>Tác giả</th>
+            <th>Thể loại</th>
+            <th>Số lượng</th>
+            <th>Thao tác</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (books.length === 0) { %>
+            <tr><td colspan="6">Chưa có sách nào.</td></tr>
+          <% } else { %>
+            <% books.forEach(function(b) { %>
+              <tr>
+                <td><%= b.code %></td>
+                <td><a href="/books/<%= b.code %>"><%= b.title %></a></td>
+                <td><%= b.author %></td>
+                <td><%= b.category %></td>
+                <td><%= b.quantity %></td>
+                <td class="action-cell">
+                  <a href="/admin/books/edit/<%= b.id %>" class="btn-sm btn-edit">Sửa</a>
+                  <form action="/admin/books/<%= b.id %>/delete" method="POST" onsubmit="return confirm('Xóa sách này và toàn bộ bình luận, phiếu mượn liên quan?');">
+                    <button type="submit" class="btn-sm btn-danger">Xóa</button>
+                  </form>
+                </td>
+              </tr>
+            <% }) %>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Danh sách bình luận -->
+  <div class="admin-card">
+    <h2>Danh sách bình luận &amp; đánh giá (<%= comments.length %>)</h2>
+    <div class="table-responsive">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Sách</th>
+            <th>Người gửi</th>
+            <th>Email</th>
+            <th>Điểm</th>
+            <th>Nội dung</th>
+            <th>Thao tác</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (comments.length === 0) { %>
+            <tr><td colspan="6">Chưa có bình luận nào.</td></tr>
+          <% } else { %>
+            <% comments.forEach(function(c) { %>
+              <tr>
+                <td><%= c.book_title %></td>
+                <td><%= c.name %></td>
+                <td><%= c.email %></td>
+                <td><%= c.rating %> ★</td>
+                <td><%= c.content %></td>
+                <td>
+                  <form action="/admin/comments/<%= c.id %>/delete" method="POST" onsubmit="return confirm('Xóa bình luận này?');">
+                    <button type="submit" class="btn-sm btn-danger">Xóa</button>
+                  </form>
+                </td>
+              </tr>
+            <% }) %>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Ý kiến liên hệ -->
+  <div class="admin-card">
+    <h2>Ý kiến &amp; Liên hệ từ người dùng (<%= contacts.length %>)</h2>
+    <div class="table-responsive">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Họ tên</th>
+            <th>Email</th>
+            <th>Tiêu đề</th>
+            <th>Nội dung</th>
+            <th>Thời gian</th>
+            <th>Thao tác</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (contacts.length === 0) { %>
+            <tr><td colspan="6">Chưa có ý kiến liên hệ nào.</td></tr>
+          <% } else { %>
+            <% contacts.forEach(function(ct) { %>
+              <tr>
+                <td><%= ct.name %></td>
+                <td><%= ct.email %></td>
+                <td><%= ct.subject || '-' %></td>
+                <td><%= ct.message %></td>
+                <td><%= ct.created_at %></td>
+                <td>
+                  <form action="/admin/contacts/<%= ct.id %>/delete" method="POST" onsubmit="return confirm('Xóa ý kiến liên hệ này?');">
+                    <button type="submit" class="btn-sm btn-danger">Xóa</button>
+                  </form>
+                </td>
+              </tr>
+            <% }) %>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<%- include('../layout/footer') %>
